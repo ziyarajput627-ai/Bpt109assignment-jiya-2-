@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BPT-109 Assignment 2 — Processor, Memory and Storage Devices">
+  <title>BPT-109 Assignment-2 | Jiya Miglani</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #5e6b80;
+      --accent: #2457a7;
+      --accent-soft: #eaf1fc;
+      --line: #dce3ed;
+      --paper: #ffffff;
+      --wash: #f3f6fb;
+      --good: #16765a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--wash);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.68;
+    }
+    .page { width: min(100% - 32px, 1040px); margin: 36px auto; }
+    header {
+      color: white;
+      padding: clamp(28px, 6vw, 58px);
+      border-radius: 20px;
+      background: linear-gradient(130deg, #142b50, #2457a7 72%, #3978bd);
+      box-shadow: 0 16px 38px rgba(22, 45, 82, .16);
+    }
+    .eyebrow { margin: 0 0 12px; color: #cbdcf8; font-size: .82rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.1rem, 6vw, 3.5rem); line-height: 1.12; font-weight: 600; }
+    .subtitle { margin: 12px 0 0; color: #e3ecfb; font-size: 1.05rem; }
+    .student {
+      display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px;
+      padding-top: 20px; border-top: 1px solid rgba(255,255,255,.25);
+    }
+    .student span { color: #d5e2f7; font-size: .92rem; }
+    .student strong { color: white; font-weight: 650; }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0;
+      padding: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+    }
+    nav a {
+      color: var(--accent); text-decoration: none; font-weight: 650; font-size: .9rem;
+      padding: 7px 11px; border-radius: 8px;
+    }
+    nav a:hover, nav a:focus { background: var(--accent-soft); outline: none; }
+    .intro, .question {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+      padding: clamp(22px, 4vw, 34px); margin: 18px 0;
+      box-shadow: 0 5px 18px rgba(25, 45, 75, .045);
+    }
+    h2 { margin: 0 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: 1.65rem; line-height: 1.25; }
+    h3 { margin: 22px 0 8px; font-size: 1.08rem; color: #203c68; }
+    p { margin: 9px 0; }
+    ul, ol { padding-left: 1.35rem; margin: 8px 0 14px; }
+    li { margin: 5px 0; }
+    .module-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 18px; }
+    .module {
+      padding: 16px; background: #f7f9fd; border: 1px solid var(--line); border-radius: 12px;
+    }
+    .module strong { display: block; color: #203c68; margin-bottom: 4px; }
+    .qhead { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+    .number {
+      flex: 0 0 42px; height: 42px; display: grid; place-items: center; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent); font-weight: 800;
+    }
+    .qtitle { margin: 0; font-size: 1.25rem; }
+    .level { color: var(--muted); font-size: .88rem; font-weight: 500; }
+    .answer-label { color: var(--good); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: .94rem; }
+    th, td { padding: 11px 13px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+    th { background: #f0f4fa; color: #203c68; }
+    .note { padding: 13px 16px; border-left: 4px solid var(--accent); background: #f2f6fc; border-radius: 0 9px 9px 0; margin: 15px 0; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+    .step { padding: 9px 13px; border: 1px solid #cbd8eb; background: #f5f8fd; border-radius: 9px; font-weight: 650; }
+    .arrow { color: var(--accent); font-weight: 800; }
+    footer { color: var(--muted); text-align: center; padding: 28px 10px 40px; font-size: .88rem; }
+    .top { float: right; font-size: .82rem; color: var(--accent); text-decoration: none; }
+    @media (max-width: 600px) {
+      .page { width: min(100% - 20px, 1040px); margin: 10px auto; }
+      header { border-radius: 15px; }
+      .intro, .question { border-radius: 13px; }
+      .top { float: none; display: block; margin-top: 12px; }
+    }
+    @media print {
+      body { background: white; font-size: 10.5pt; }
+      .page { width: 100%; margin: 0; }
+      header { color: var(--ink); background: white; box-shadow: none; border: 2px solid #243d63; padding: 24px; }
+      header .eyebrow, header .subtitle, .student span, .student strong { color: var(--ink); }
+      .student { border-color: #bbb; }
+      nav, .top { display: none; }
+      .intro, .question { box-shadow: none; break-inside: avoid; border-color: #bbb; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="top">
+    <header>
+      <p class="eyebrow">BPT-109 · Assignment 2</p>
+      <h1>Processor, Memory<br>&amp; Storage Devices</h1>
+      <p class="subtitle">Answers to Assessment Questions · Units 3 and 4</p>
+      <div class="student">
+        <span>Submitted by: <strong>Jiya Miglani</strong></span>
+        <span>Roll No.: <strong>1826037</strong></span>
+        <span>Submission date: <strong>23 November 2026</strong></span>
+      </div>
+    </header>
+
+    <nav aria-label="Assignment contents">
+      <a href="#overview">Overview</a><a href="#q1">Q1 · CPU &amp; memory</a>
+      <a href="#q2">Q2 · Instruction cycle</a><a href="#q3">Q3 · Magnetic storage</a>
+      <a href="#q4">Q4 · Access methods</a><a href="#q5">Q5 · RAM &amp; ROM</a>
+      <a href="#q6">Q6 · Archiving</a>
+    </nav>
+
+    <section class="intro" id="overview">
+      <h2>Syllabus Modules Covered</h2>
+      <div class="module-list">
+        <div class="module"><strong>Unit 3: Processor and Memory</strong>The Central Processing Unit (CPU) and main memory.</div>
+        <div class="module"><strong>Unit 4: Storage Devices</strong>Sequential and direct access devices, magnetic tape, magnetic disk, optical disk and mass storage devices.</div>
+      </div>
+    </section>
+
+    <section class="question" id="q1">
+      <div class="qhead"><div class="number">01</div><div><h2 class="qtitle">Main components of the CPU and types of main memory</h2><div class="level">Remembering · Knowledge</div></div></div>
+      <div class="answer-label">Answer</div>
+      <p>The three main functional components of a Central Processing Unit (CPU) are:</p>
+      <ol>
+        <li><strong>Control Unit (CU):</strong> Directs and coordinates the operations of the computer. It fetches and decodes instructions and sends control signals to other components.</li>
+        <li><strong>Arithmetic Logic Unit (ALU):</strong> Performs arithmetic operations such as addition and subtraction, and logical operations such as comparisons (greater than, less than and equal to).</li>
+        <li><strong>Registers:</strong> Very small, very fast storage locations inside the CPU. They temporarily hold instructions, addresses and data currently being processed.</li>
+      </ol>
+      <h3>Four types of main memory</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Memory type</th><th>Key characteristic</th></tr></thead>
+        <tbody>
+          <tr><td><strong>RAM (Random Access Memory)</strong></td><td>Volatile read/write memory; its contents are lost when power is switched off.</td></tr>
+          <tr><td><strong>ROM (Read Only Memory)</strong></td><td>Non-volatile memory that retains essential instructions, such as firmware, without power.</td></tr>
+          <tr><td><strong>Cache memory</strong></td><td>Small, very high-speed memory that stores frequently or recently used data and instructions for quick CPU access.</td></tr>
+          <tr><td><strong>Registers</strong></td><td>Fastest storage locations within the CPU, holding the immediate data, addresses or instructions needed by the processor.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="question" id="q2">
+      <div class="qhead"><div class="number">02</div><div><h2 class="qtitle">Fetch–decode–execute cycle and CPU–memory interaction</h2><div class="level">Understanding · Comprehension</div></div></div>
+      <div class="answer-label">Answer</div>
+      <p>The <strong>fetch–decode–execute cycle</strong> is the repeated sequence the CPU follows to process program instructions.</p>
+      <div class="flow" aria-label="Instruction cycle">
+        <span class="step">Fetch</span><span class="arrow">→</span><span class="step">Decode</span><span class="arrow">→</span><span class="step">Execute</span><span class="arrow">→</span><span class="step">Store result</span><span class="arrow">↺</span>
+      </div>
+      <ol>
+        <li><strong>Fetch:</strong> The Program Counter (PC) contains the address of the next instruction. That address is copied to the Memory Address Register (MAR). The CU requests a memory read; the instruction travels from main memory through the Memory Data Register (MDR) and is placed in the Instruction Register (IR). The PC is then advanced to the next instruction (or updated later if a branch changes the sequence).</li>
+        <li><strong>Decode:</strong> The Control Unit examines the instruction in the IR. It identifies the operation to perform, the required data and the relevant addressing information. It then prepares the control signals needed for the operation.</li>
+        <li><strong>Execute:</strong> The CU coordinates the operation. If data is needed from memory, its address is placed in the MAR and the data is transferred through the MDR. The ALU performs arithmetic or logical work when required. CPU registers hold operands and intermediate values.</li>
+        <li><strong>Store/write back:</strong> The result is placed in a CPU register, commonly the accumulator in a simple CPU model, or written to a memory location through the MDR. The CPU then proceeds to the next instruction.</li>
+      </ol>
+      <h3>Roles of the named registers and units</h3>
+      <ul>
+        <li><strong>CU:</strong> Controls the timing and movement of instructions and data, and issues the required signals.</li>
+        <li><strong>ALU:</strong> Carries out calculations and logical comparisons.</li>
+        <li><strong>PC (Program Counter):</strong> Holds the address of the next instruction to be fetched.</li>
+        <li><strong>IR (Instruction Register):</strong> Holds the instruction currently being decoded or executed.</li>
+        <li><strong>MAR (Memory Address Register):</strong> Holds the address of the memory location being accessed.</li>
+        <li><strong>MDR (Memory Data Register):</strong> Temporarily holds data or instructions being transferred to or from memory.</li>
+        <li><strong>Accumulator:</strong> Holds intermediate values and, in many basic CPU designs, results produced by the ALU.</li>
+      </ul>
+      <div class="note">In short, the CU manages the cycle, the registers hold the immediate information, main memory supplies instructions and data, and the ALU performs the required processing.</div>
+    </section>
+
+    <section class="question" id="q3">
+      <div class="qhead"><div class="number">03</div><div><h2 class="qtitle">Using magnetic disks and magnetic tape in a university computer centre</h2><div class="level">Applying · Application</div></div></div>
+      <div class="answer-label">Answer</div>
+      <p>A university computer centre can use both magnetic hard disks and magnetic tape because they serve different purposes: disks support daily access to live records, while tape provides economical backup copies.</p>
+      <h3>1. Magnetic disks (hard disk drives) for live student records</h3>
+      <ul>
+        <li>Store the active student database, including admission details, course registrations, attendance, examination results and fee records.</li>
+        <li>Database servers use direct access to locate and update individual records quickly. Staff can retrieve a student's record without reading all records stored before it.</li>
+        <li>Disk-based storage allows multiple authorised users and applications to access the database during normal university operations.</li>
+        <li>Use disk redundancy, such as RAID, to improve availability if a drive fails. RAID is not a substitute for a separate backup.</li>
+      </ul>
+      <h3>2. Magnetic tape for periodic backups</h3>
+      <ul>
+        <li>At scheduled intervals (for example, daily incremental backups and a weekly full backup), backup software copies the student database and related files to tape cartridges.</li>
+        <li>Keep multiple generations of backups so that records can be restored to an earlier point if data is accidentally deleted, corrupted or affected by malware.</li>
+        <li>Label and catalogue cartridges, encrypt sensitive backup data, and store tapes securely—preferably with an offline or off-site copy.</li>
+        <li>Test restoration regularly to confirm that the backup can actually be read and the student records recovered.</li>
+      </ul>
+      <div class="note"><strong>Example deployment:</strong> The live student information system runs from a disk-based server. Each night, backup software copies changes to tape; a full backup is made periodically. A protected copy is stored separately from the computer centre so that a local fire, theft or cyberattack does not destroy both the live data and its backup.</div>
+      <p>This arrangement combines the fast random access of magnetic disks with the low-cost, removable and offline backup capability of magnetic tape.</p>
+    </section>
+
+    <section class="question" id="q4">
+      <div class="qhead"><div class="number">04</div><div><h2 class="qtitle">Sequential access versus direct access storage devices</h2><div class="level">Analyzing · Analysis</div></div></div>
+      <div class="answer-label">Answer</div>
+      <p><strong>Sequential access</strong> reads data in order, moving through earlier data to reach the required item. <strong>Direct (random) access</strong> allows the device to go to a specified location without reading every preceding item.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Comparison</th><th>Sequential access — magnetic tape</th><th>Direct access — magnetic / optical disk</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Data retrieval method</strong></td><td>Data is read in sequence. The tape may need to wind past earlier records to reach the target.</td><td>The device locates the required block or sector directly, rather than reading all earlier data.</td></tr>
+          <tr><td><strong>Access time</strong></td><td>Usually slower for finding one particular record; depends on how far the tape must move.</td><td>Generally faster for retrieving selected files or records. HDD access involves seek and rotational delay; optical drives also have seek and rotational delays.</td></tr>
+          <tr><td><strong>Typical applications</strong></td><td>Large backups, disaster recovery copies and long-term archives.</td><td>Operating systems, databases, applications, documents and media libraries.</td></tr>
+          <tr><td><strong>Cost per unit of storage</strong></td><td>Usually very low for large-capacity archival storage, especially in tape libraries.</td><td>Generally higher than tape for comparable large-scale archival capacity; costs vary by disk type and capacity.</td></tr>
+          <tr><td><strong>Best suited to</strong></td><td>Infrequently accessed data that is written or restored in large batches.</td><td>Data that users and applications need to access or update frequently.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Conclusion:</strong> Magnetic tape is economical for backups and archives where retrieval speed is less important. Magnetic and optical disks are more suitable when users need to locate particular data quickly and repeatedly.</p>
+    </section>
+
+    <section class="question" id="q5">
+      <div class="qhead"><div class="number">05</div><div><h2 class="qtitle">Comparison of RAM and ROM</h2><div class="level">Analyzing · Analysis</div></div></div>
+      <div class="answer-label">Answer</div>
+      <p>RAM is the computer's working memory for active programs and data. ROM stores instructions that must remain available even when the computer is powered off.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Feature</th><th>RAM (SRAM and DRAM)</th><th>ROM (PROM, EPROM and EEPROM)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Volatility</strong></td><td>Volatile: contents are lost when power is removed.</td><td>Non-volatile: contents remain without power.</td></tr>
+          <tr><td><strong>Speed</strong></td><td>Fast working memory. SRAM is generally faster than DRAM; DRAM is commonly used as main system memory.</td><td>Read access is generally slower than modern RAM. Its purpose is persistent storage of firmware, not use as the main working memory.</td></tr>
+          <tr><td><strong>Cost</strong></td><td>SRAM is relatively expensive per bit; DRAM is cheaper and denser, so it is widely used for main memory.</td><td>Cost and implementation vary by type and production volume. ROM is generally used for relatively small amounts of firmware storage.</td></tr>
+          <tr><td><strong>Read/write capability</strong></td><td>Read and write operations are supported during normal operation.</td><td>PROM is programmed once; EPROM can be erased using ultraviolet light and reprogrammed; EEPROM can be electrically erased and reprogrammed.</td></tr>
+          <tr><td><strong>Main role</strong></td><td>Holds the operating system, running programs and data currently in use.</td><td>Holds firmware and start-up instructions needed to initialise hardware and begin the boot process.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>SRAM and DRAM</h3>
+      <ul>
+        <li><strong>SRAM (Static RAM):</strong> Stores each bit using a flip-flop circuit. It does not need periodic refreshing while power is on, is very fast and expensive, and is commonly used for CPU cache.</li>
+        <li><strong>DRAM (Dynamic RAM):</strong> Stores bits using capacitors that must be refreshed regularly. It is slower and denser/cheaper than SRAM, making it suitable for the computer's main memory.</li>
+      </ul>
+      <h3>PROM, EPROM and EEPROM</h3>
+      <ul>
+        <li><strong>PROM (Programmable ROM):</strong> Supplied blank and programmed once. Its contents cannot normally be erased and rewritten.</li>
+        <li><strong>EPROM (Erasable Programmable ROM):</strong> Can be erased by exposure to ultraviolet light and then programmed again.</li>
+        <li><strong>EEPROM (Electrically Erasable Programmable ROM):</strong> Can be erased and rewritten electrically, without removing the chip from the system in many designs.</li>
+      </ul>
+      <h3>Roles during boot-up and program execution</h3>
+      <ol>
+        <li>When the computer is switched on, the CPU begins executing firmware instructions stored in non-volatile ROM/flash memory. These instructions initialise and check essential hardware.</li>
+        <li>The firmware locates a bootable device and loads the operating system into RAM.</li>
+        <li>During normal use, programs and their active data are loaded into RAM so that the CPU can access them quickly. The CPU also uses cache and registers to reduce access delays.</li>
+        <li>When power is switched off, RAM loses its contents, but the firmware in non-volatile memory remains available for the next start-up.</li>
+      </ol>
+    </section>
+
+    <section class="question" id="q6">
+      <div class="qhead"><div class="number">06</div><div><h2 class="qtitle">Most suitable medium for long-term archiving of institutional records</h2><div class="level">Evaluating · Evaluation</div></div></div>
+      <div class="answer-label">Answer</div>
+      <p>For a large institution that must preserve records for many years, a <strong>magnetic tape library is generally the most suitable primary archival medium</strong>. It offers high capacity, low cost per gigabyte and the option to keep cartridges offline and in a separate secure location. However, no single medium should be treated as a complete preservation strategy.</p>
+      <h3>Assessment of the three options</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Factor</th><th>Magnetic tape library</th><th>Hard-disk RAID/NAS array</th><th>Optical discs (CD/DVD/Blu-ray)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Storage capacity</strong></td><td>Very high when many cartridges are held in a library; scalable by adding cartridges.</td><td>High and convenient for online storage; capacity can be expanded with additional drives or systems.</td><td>Relatively low per disc; large archives require many discs and careful cataloguing.</td></tr>
+          <tr><td><strong>Cost per GB</strong></td><td>Usually the lowest for large-scale, long-term archival storage, although drives and library equipment require initial investment.</td><td>Generally higher than tape for long-term bulk storage; also incurs power, cooling and maintenance costs.</td><td>Media can be inexpensive per disc, but cost per GB, handling and labour can become high for large collections.</td></tr>
+          <tr><td><strong>Durability</strong></td><td>Cartridges can have long service lives under suitable temperature, humidity and handling conditions. They need periodic checks and migration to current formats.</td><td>Hard drives have moving parts and can fail. RAID improves availability but does not protect against every disaster, deletion or cyberattack.</td><td>Can be stable when high-quality archival media are stored correctly, but disc quality, format and compatibility vary.</td></tr>
+          <tr><td><strong>Retrieval time</strong></td><td>Slower: a cartridge may need to be mounted and the tape positioned. Best for data that is rarely accessed.</td><td>Fast: files can usually be accessed online with low delay.</td><td>Moderate to slow: discs must be located and loaded; retrieval is less convenient at scale.</td></tr>
+          <tr><td><strong>Overall suitability</strong></td><td>Excellent for large, infrequently accessed archives and offline copies.</td><td>Excellent for frequently accessed records and rapid restoration, but less economical as the only deep archive.</td><td>Useful for small, fixed collections or distribution, but less practical for very large institutional archives.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Justification and recommendation</h3>
+      <ol>
+        <li><strong>Capacity and cost:</strong> A tape library can store very large volumes of records on removable cartridges at a low media cost per GB. This is valuable when an institution must retain records for decades.</li>
+        <li><strong>Durability and protection:</strong> Tapes can be removed from the library and stored offline, preferably in a secure, climate-controlled off-site location. This helps protect archival copies from ransomware, electrical damage and local disasters.</li>
+        <li><strong>Retrieval trade-off:</strong> Tape is slower than an online disk array. This is acceptable for records that are rarely requested, but not for the institution's everyday student or staff database.</li>
+        <li><strong>Preservation responsibilities:</strong> The institution must maintain an index/catalogue, check data integrity, test restoration, control access and periodically migrate data to supported tape formats and hardware. Long-term retention also requires keeping file formats readable.</li>
+      </ol>
+      <div class="note"><strong>Final decision:</strong> Use a magnetic tape library as the main long-term archive, with a separate disk-based RAID/NAS system for frequently accessed records and quicker recovery. Keep more than one backup copy, including an offline/off-site copy, and test and refresh the archive regularly. RAID alone is not a backup, and no storage medium lasts forever.</div>
+    </section>
+
+    <footer>
+      BPT-109 Assignment-2 · Submitted by Jiya Miglani · Roll No. 1826037
+      <br>End of assignment
+    </footer>
+  </main>
+</body>
+</html>
